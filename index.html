@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Resume Builder — IBM Internship Project</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+ 
+<!-- TOP NAVBAR -->
+<nav class="navbar">
+  <div class="brand">
+    <span class="brand-icon">📄</span>
+    <span class="brand-name">ResumeForge <span class="badge">IBM Project</span></span>
+  </div>
+  <div class="nav-actions">
+    <button class="btn-outline" onclick="resetForm()">🔄 Reset</button>
+    <button class="btn-primary" onclick="downloadPDF()">⬇️ Download PDF</button>
+  </div>
+</nav>
+ 
+<!-- TEMPLATE PICKER -->
+<div class="template-bar">
+  <span class="template-label">Choose Template:</span>
+  <button class="tpl-btn active" data-tpl="modern" onclick="switchTemplate('modern', this)">🎨 Modern</button>
+  <button class="tpl-btn" data-tpl="classic" onclick="switchTemplate('classic', this)">📜 Classic</button>
+  <button class="tpl-btn" data-tpl="minimal" onclick="switchTemplate('minimal', this)">✨ Minimal</button>
+  <button class="tpl-btn" data-tpl="bold" onclick="switchTemplate('bold', this)">🔥 Bold</button>
+</div>
+ 
+<!-- MAIN LAYOUT -->
+<div class="app-layout">
+ 
+  <!-- LEFT: FORM PANEL -->
+  <div class="form-panel" id="formPanel">
+ 
+    <!-- TABS -->
+    <div class="tab-bar">
+      <button class="tab active" onclick="showTab('personal', this)">👤 Personal</button>
+      <button class="tab" onclick="showTab('education', this)">🎓 Education</button>
+      <button class="tab" onclick="showTab('experience', this)">💼 Experience</button>
+      <button class="tab" onclick="showTab('skills', this)">⚡ Skills</button>
+      <button class="tab" onclick="showTab('extras', this)">🌟 Extras</button>
+    </div>
+ 
+    <!-- PERSONAL TAB -->
+    <div class="tab-content active" id="tab-personal">
+      <h3 class="section-heading">Personal Information</h3>
+ 
+      <div class="photo-upload-area" onclick="document.getElementById('photoInput').click()">
+        <img id="photoPreview" src="" alt="" style="display:none"/>
+        <div id="photoPlaceholder">
+          <div class="upload-icon">📸</div>
+          <p>Click to upload your photo</p>
+          <small>JPG, PNG supported</small>
+        </div>
+        <input type="file" id="photoInput" accept="image/*" style="display:none" onchange="handlePhoto(event)"/>
+      </div>
+ 
+      <div class="form-grid">
+        <div class="form-group full">
+          <label>Full Name *</label>
+          <input type="text" id="fullName" placeholder="e.g. Divesh Raj" oninput="updatePreview()"/>
+        </div>
+        <div class="form-group">
+          <label>Job Title / Role</label>
+          <input type="text" id="jobTitle" placeholder="e.g. computerscience Engineer" oninput="updatePreview()"/>
+        </div>
+        <div class="form-group">
+          <label>Email *</label>
+          <input type="email" id="email" placeholder="divesh@email.com" oninput="updatePreview()"/>
+        </div>
+        <div class="form-group">
+          <label>Phone</label>
+          <input type="tel" id="phone" placeholder="+91 829211956" oninput="updatePreview()"/>
+        </div>
+        <div class="form-group">
+          <label>Location</label>
+          <input type="text" id="location" placeholder="rahashthan jaipur" oninput="updatePreview()"/>
+        </div>
+        <div class="form-group">
+          <label>LinkedIn URL</label>
+          <input type="url" id="linkedin" placeholder="linkedin.com/in/divesh" oninput="updatePreview()"/>
+        </div>
+        <div class="form-group">
+          <label>GitHub / Portfolio</label>
+          <input type="url" id="github" placeholder="github.com/Divesh" oninput="updatePreview()"/>
+        </div>
+        <div class="form-group">
+          <label>Website</label>
+          <input type="url" id="website" placeholder="Divesh.dev" oninput="updatePreview()"/>
+        </div>
+        <div class="form-group full">
+          <label>Professional Summary</label>
+          <textarea id="summary" rows="4" placeholder="Write a brief professional summary about yourself..." oninput="updatePreview()"></textarea>
+        </div>
+      </div>
+    </div>
+ 
+    <!-- EDUCATION TAB -->
+    <div class="tab-content" id="tab-education">
+      <h3 class="section-heading">Education</h3>
+      <div id="educationList"></div>
+      <button class="add-btn" onclick="addEducation()">+ Add Education</button>
+    </div>
+ 
+    <!-- EXPERIENCE TAB -->
+    <div class="tab-content" id="tab-experience">
+      <h3 class="section-heading">Work Experience</h3>
+      <div id="experienceList"></div>
+      <button class="add-btn" onclick="addExperience()">+ Add Experience</button>
+    </div>
+ 
+    <!-- SKILLS TAB -->
+    <div class="tab-content" id="tab-skills">
+      <h3 class="section-heading">Skills</h3>
+ 
+      <div class="form-group">
+        <label>Technical Skills</label>
+        <input type="text" id="techSkills" placeholder="JavaScript, Python, React, Node.js..." oninput="updatePreview()"/>
+        <small>Separate with commas</small>
+      </div>
+      <div class="form-group">
+        <label>Soft Skills</label>
+        <input type="text" id="softSkills" placeholder="Leadership, Communication, Problem Solving..." oninput="updatePreview()"/>
+      </div>
+      <div class="form-group">
+        <label>Languages</label>
+        <input type="text" id="languages" placeholder="Hindi (Native), English (Fluent)..." oninput="updatePreview()"/>
+      </div>
+      <div class="form-group">
+        <label>Tools & Technologies</label>
+        <input type="text" id="tools" placeholder="Git, Docker, AWS, VS Code..." oninput="updatePreview()"/>
+      </div>
+ 
+      <h3 class="section-heading" style="margin-top:24px">Certifications</h3>
+      <div id="certList"></div>
+      <button class="add-btn" onclick="addCert()">+ Add Certification</button>
+    </div>
+ 
+    <!-- EXTRAS TAB -->
+    <div class="tab-content" id="tab-extras">
+      <h3 class="section-heading">Projects</h3>
+      <div id="projectList"></div>
+      <button class="add-btn" onclick="addProject()">+ Add Project</button>
+ 
+      <h3 class="section-heading" style="margin-top:24px">Achievements & Awards</h3>
+      <div class="form-group">
+        <textarea id="achievements" rows="4" placeholder="• Won Hackathon 2024&#10;• Ranked top 5% in competitive coding..." oninput="updatePreview()"></textarea>
+      </div>
+ 
+      <h3 class="section-heading" style="margin-top:24px">Hobbies & Interests</h3>
+      <div class="form-group">
+        <input type="text" id="hobbies" placeholder="Reading, Traveling, Open Source..." oninput="updatePreview()"/>
+      </div>
+ 
+      <h3 class="section-heading" style="margin-top:24px">Declaration</h3>
+      <div class="form-group">
+        <textarea id="declaration" rows="3" placeholder="I hereby declare that the information provided is true and accurate to the best of my knowledge." oninput="updatePreview()"></textarea>
+      </div>
+    </div>
+ 
+  </div><!-- end form-panel -->
+ 
+  <!-- RIGHT: LIVE PREVIEW -->
+  <div class="preview-panel">
+    <div class="preview-toolbar">
+      <span>👁️ Live Preview</span>
+      <div class="zoom-controls">
+        <button onclick="zoomOut()">−</button>
+        <span id="zoomLevel">90%</span>
+        <button onclick="zoomIn()">+</button>
+      </div>
+    </div>
+    <div class="preview-scroll">
+      <div class="resume-wrapper" id="resumeWrapper">
+        <div id="resumePreview" class="resume template-modern">
+          <!-- Filled dynamically by JS -->
+          <div class="empty-state">
+            <div style="font-size:64px">📝</div>
+            <h2>Start filling the form</h2>
+            <p>Your resume will appear here in real-time</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+ 
+</div><!-- end app-layout -->
+ 
+<script src="script.js"></script>
+</body>
+</html>
